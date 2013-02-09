@@ -1,0 +1,6 @@
+squishyball (0.1~svn18680-1) experimental; urgency=low
+
+  * Initial release (Closes: #699158), with OPUS support
+    disabled for now due to OpenSSL licensing issues.
+
+ -- Jonathan Dowland <jmtd@debian.org>  Sat, 09 Feb 2013 13:58:25 +0000
