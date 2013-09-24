@@ -1,3 +1,10 @@
+squishyball (0.1~svn18880-1) unstable; urgency=low
+
+  * New upstream version.
+  * Upload to unstable.
+
+ -- Jonathan Dowland <jmtd@debian.org>  Tue, 24 Sep 2013 17:14:57 +0100
+
 squishyball (0.1~svn18680-1) experimental; urgency=low
 
   * Initial release (Closes: #699158), with OPUS support
