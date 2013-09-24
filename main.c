@@ -42,6 +42,9 @@
 #include <signal.h>
 #include <ncurses.h>
 #include <poll.h>
+#ifdef __APPLE__
+#include <sys/select.h>
+#endif
 #include "mincurses.h"
 #include "main.h"
 
@@ -98,7 +101,7 @@ void usage(FILE *out){
           "                           playback. Currently only affects\n"
           "                           Vorbis and Opus playback; all other\n"
           "                           files are dithered by default during\n"
-          "                           down-\n conversion.\n"
+          "                           down-conversion.\n"
           "  -e --end-time <time>   : Set sample end time for playback\n"
           "  -g --gabbagabbahey     : Display a running trials score along\n"
           "                           with indicating if each trial choice\n"
@@ -130,7 +133,8 @@ void usage(FILE *out){
           "     A B     : Choose A or B sample for A/B[/X] trial result.\n"
           "   1 2 3...  : Switch between first, second, etc samples.\n"
           "    ! @ #    : Choose sample 1, 2, or 3 for X/X/Y trial result.\n"
-          " <del> <ins> : Undo/redo last trial result selection.\n"
+          "   + -, or   : Undo/redo last trial result selection.\n"
+          " <ins> <del>\n"
           "   <enter>   : Choose current sample for this trial\n"
           "    <- ->    : Seek back/forward two seconds, +shift for 10 seconds\n"
           "  <up/down>  : Select sample from list (casual mode)\n"
@@ -138,8 +142,8 @@ void usage(FILE *out){
           "  <backspc>  : Reset playback to start point\n"
           "      e      : set end playback point to current playback time.\n"
           "      E      : reset end playback time to end of sample\n"
-          "      f      : Toggle through beep-flip/mark-flip/seamless-flip modes.\n"
-          "      r      : Toggle through restart-after/restart-every/no-restart.\n"
+          "      f      : Cycle through beep-flip/mark-flip/seamless-flip modes.\n"
+          "      r      : Cycle through restart-after/restart-every/no-restart.\n"
           "      s      : set start playback point to current playback time.\n"
           "      S      : reset start playback time to 0:00:00.00\n"
           "      ?      : Print this keymap\n"
@@ -148,7 +152,8 @@ void usage(FILE *out){
           "SUPPORTED FILE TYPES:\n"
           "  WAV and WAVEX    : 8-, 16-, 24-bit linear integer PCM (format 1)\n"
           "                     32 bit float (format 3)\n"
-          "  AIFF and AIFC    : 8-, 16-, 24-bit linear integer PCM\n"
+          "  AIFF and AIFC    : 8-, 16-, 24-bit linear integer PCM or\n"
+          "                     32-bit floating point PCM\n"
           "  FLAC and OggFLAC : 16- and 24-bit\n"
           "  SW               : mono signed 16-bit little endian raw\n"
           "  OggVorbis        : all Vorbis I files\n"
@@ -304,6 +309,17 @@ void *key_thread(void *arg){
       pthread_mutex_unlock(&s->mutex);
 
       {
+#ifdef __APPLE__
+        fd_set fds;
+        FD_ZERO(&fds);
+        FD_SET(STDIN_FILENO, &fds);
+        FD_SET(s->exit_fd, &fds);
+        ret=select(s->exit_fd+1,&fds,NULL,NULL,NULL);
+        if(FD_ISSET(s->exit_fd,&fds))
+          break;
+        if(FD_ISSET(STDIN_FILENO,&fds))
+          ret=min_getch(1);
+#else
         struct pollfd fds[2]={
           {STDIN_FILENO,POLLIN,0},
           {s->exit_fd,POLLIN,0}
@@ -314,6 +330,7 @@ void *key_thread(void *arg){
           break;
         if(fds[0].revents&(POLLIN))
           ret=min_getch(1);
+#endif
       }
       pthread_mutex_lock(&s->mutex);
     }
@@ -648,7 +665,7 @@ int main(int argc, char **argv){
       exit(5);
     }
     if(start_pos<0)start_pos=0;
-    if(start_pos>size-fragsize)start_pos=size-fragsize;
+    if(start_pos>size-fragsize*3)start_pos=size-fragsize*3;
     if(end_pos<fragsize)end_pos=fragsize;
     if(end_pos>size)end_pos=size;
     current_pos=start_pos;
@@ -770,6 +787,7 @@ int main(int argc, char **argv){
           seek_to+=pcm[0]->rate*bpf*10;
           do_seek=1;
           break;
+        case 0x7f: /* backspace may generate DEL */
         case KEY_BACKSPACE:
           seek_to=start_pos-current_pos;
           do_seek=1;
@@ -803,10 +821,12 @@ int main(int argc, char **argv){
         case '?':
           panel_toggle_keymap();
           break;
+        case '+':
         case 331:
           if(tests_cursor<tests_total && !running_score)
             tests_cursor++;
           break;
+        case '-':
         case 330:
           if(tests_cursor>0 && !running_score){
             tests_cursor--;
