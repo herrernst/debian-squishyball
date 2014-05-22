@@ -3,6 +3,7 @@ squishyball (0.1~svn19085-1) unstable; urgency=medium
   * New upstream version.
   * Re-enable OPUS support, now that we can avoid linking to
     OpenSSL.
+  * Bump standards version.
 
  -- Jonathan Dowland <jmtd@debian.org>  Thu, 22 May 2014 01:02:31 +0100
 
