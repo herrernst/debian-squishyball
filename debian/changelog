@@ -1,3 +1,9 @@
+squishyball (0.1~svn19085-2) unstable; urgency=medium
+
+  * Add a missing Build-Depends on pkg-config.
+
+ -- Jonathan Dowland <jmtd@debian.org>  Thu, 22 May 2014 06:38:10 +0100
+
 squishyball (0.1~svn19085-1) unstable; urgency=medium
 
   * New upstream version.
