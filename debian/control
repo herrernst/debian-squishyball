@@ -9,6 +9,7 @@ Build-Depends: debhelper (>= 9.0.0),
                libncurses-dev,
                libogg-dev,
                libvorbis-dev,
+               libopusfile-dev (>= 0.2+20130513),
                zlib1g-dev
 Standards-Version: 3.9.3
 Homepage: http://svn.xiph.org/trunk/squishyball/
