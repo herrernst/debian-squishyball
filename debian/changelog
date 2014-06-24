@@ -1,6 +1,8 @@
 squishyball (0.1~svn19085-3) unstable; urgency=medium
 
   * Ensure that builds are verbose, to please lintian/buildds.
+  * Define PATH_MAX on Hurd (etc.) to a suitably large number
+    for the way it's used.
 
  -- Jonathan Dowland <jmtd@debian.org>  Tue, 24 Jun 2014 07:21:28 +0100
 
