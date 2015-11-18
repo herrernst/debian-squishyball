@@ -1,0 +1,17 @@
+Description: Fix X/X/Y test logic
+Forwarded: via email (ignored)
+Bug-Debian: http://bugs.debian.org/753776
+Author: Thibaut Girka <thib@sitedethib.com>
+Reviewed-By: Jonathan Dowland <jmtd@debian.org>
+
+--- a/main.c
++++ b/main.c
+@@ -222,7 +222,7 @@
+       r[1] = 1-r[1];
+       r[2] = 1-r[2];
+     }
+-    *cchoice = (r[0]==r[1] ? 2 : (r[1]==r[2] ? 0 : 1));
++    *cchoice = r[(r[0]==r[1] ? 2 : (r[1]==r[2] ? 0 : 1))];
+     break;
+   }
+ }

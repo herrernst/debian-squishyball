@@ -1,3 +1,6 @@
+Description: don't define mandir in Makefile
+Author: Jonathan Dowland <jmtd@debian.org>
+
 --- squishyball-0.1~svn18790.orig/Makefile.am
 +++ squishyball-0.1~svn18790/Makefile.am
 @@ -5,7 +5,7 @@ AUTOMAKE_OPTIONS = foreign 1.11

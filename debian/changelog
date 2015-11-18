@@ -1,3 +1,11 @@
+squishyball (0.1~svn19085-4) unstable; urgency=medium
+
+  * Add a patch from Thibaut Girka to fix the XXY test. Thanks!
+    Closes: #753776.
+  * Re-format all the patches in debian/patches in DEP-3 format.
+
+ -- Jonathan Dowland <jmtd@debian.org>  Wed, 18 Nov 2015 13:52:12 +0000
+
 squishyball (0.1~svn19085-3) unstable; urgency=medium
 
   * Ensure that builds are verbose, to please lintian/buildds.
