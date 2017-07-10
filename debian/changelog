@@ -1,3 +1,10 @@
+squishyball (0.1~svn19085-5) unstable; urgency=medium
+
+  * Define NCURSES_INTERNALS to fix compilation with newer versions
+    of ncurses. Thanks Sven Joachim. Closes: #860334.
+
+ -- Jonathan Dowland <jmtd@debian.org>  Mon, 10 Jul 2017 13:11:57 +0100
+
 squishyball (0.1~svn19085-4) unstable; urgency=medium
 
   * Add a patch from Thibaut Girka to fix the XXY test. Thanks!

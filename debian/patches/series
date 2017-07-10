@@ -1,3 +1,4 @@
 stop_defining_mandir
 define_path_max
 fix_xxy
+ncurses_internals
