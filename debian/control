@@ -14,8 +14,8 @@ Build-Depends: debhelper (>= 9.0.0),
                zlib1g-dev
 Standards-Version: 3.9.5
 Homepage: http://svn.xiph.org/trunk/squishyball/
-Vcs-Git: git://git.debian.org/git/collab-maint/squishyball.git
-Vcs-Browser: http://git.debian.org/?p=collab-maint/squishyball.git
+Vcs-Git: https://salsa.debian.org/debian/squishyball.git
+Vcs-Browser: https://salsa.debian.org/debian/squishyball
 
 Package: squishyball
 Architecture: any
