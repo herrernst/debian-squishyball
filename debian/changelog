@@ -1,3 +1,9 @@
+squishyball (0.1~svn19085-6) UNRELEASED; urgency=medium
+
+  * d/copyright: Use https protocol in Format field
+
+ -- Ondřej Nový <onovy@debian.org>  Mon, 01 Oct 2018 09:51:04 +0200
+
 squishyball (0.1~svn19085-5) unstable; urgency=medium
 
   * Define NCURSES_INTERNALS to fix compilation with newer versions
