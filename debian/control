@@ -1,6 +1,6 @@
 Source: squishyball
 Section: sound
-Priority: extra
+Priority: optional
 Maintainer: Jonathan Dowland <jmtd@debian.org>
 Build-Depends: debhelper (>= 9.0.0),
                dh-autoreconf,
