@@ -13,7 +13,7 @@ Build-Depends: debhelper (>= 9.0.0),
                pkg-config,
                zlib1g-dev
 Standards-Version: 3.9.5
-Homepage: http://svn.xiph.org/trunk/squishyball/
+Homepage: https://svn.xiph.org/trunk/squishyball/
 Vcs-Git: https://salsa.debian.org/debian/squishyball.git
 Vcs-Browser: https://salsa.debian.org/debian/squishyball
 
