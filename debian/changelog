@@ -8,6 +8,7 @@ squishyball (0.1~svn19085-6) UNRELEASED; urgency=medium
   * Use secure URI in Homepage field.
   * Bump debhelper from deprecated 9 to 13.
   * Set debhelper-compat version in Build-Depends.
+  * Drop unnecessary dependency on dh-autoreconf.
 
  -- Ondřej Nový <onovy@debian.org>  Mon, 01 Oct 2018 09:51:04 +0200
 

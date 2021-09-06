@@ -3,7 +3,6 @@ Section: sound
 Priority: optional
 Maintainer: Jonathan Dowland <jmtd@debian.org>
 Build-Depends: debhelper-compat (= 13),
-               dh-autoreconf,
                libao-dev,
                libflac-dev,
                libncurses-dev,
