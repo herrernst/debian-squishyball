@@ -1,0 +1,16 @@
+Description: fix manpage typo
+Author: Jonathan Dowland <jmtd@debian.org>
+
+diff --git a/squishyball.1 b/squishyball.1
+index 0d42f28..6252abc 100644
+--- a/squishyball.1
++++ b/squishyball.1
+@@ -223,7 +223,7 @@ Conversions to 24-bit are never dithered.
+ 
+ Many modern audio playback systems (such as PulseAudio or the
+ ALSA 'default' device) give no means of determining if the requested
+-playback paramters are actually being used by the hardware, or if the
++playback parameters are actually being used by the hardware, or if the
+ audio system is helpfully converting everything to some other
+ supported depth/rate.  When using these systems, \fBsquishyball\fR has
+ no way of knowing if 16-/24-bit playback or sample rate is being

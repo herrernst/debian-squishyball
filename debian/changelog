@@ -1,3 +1,10 @@
+squishyball (0.1~svn19085-6) unstable; urgency=medium
+
+  * Refresh Debian packaging.
+  * Apply patch to fix ncurses FTBFS. Closes: #997288.
+
+ -- Jonathan Dowland <jmtd@debian.org>  Wed, 05 Jul 2023 11:16:52 +0100
+
 squishyball (0.1~svn19085-5) unstable; urgency=medium
 
   * Define NCURSES_INTERNALS to fix compilation with newer versions

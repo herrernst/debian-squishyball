@@ -1,9 +1,8 @@
 Source: squishyball
 Section: sound
-Priority: extra
+Priority: optional
 Maintainer: Jonathan Dowland <jmtd@debian.org>
-Build-Depends: debhelper (>= 9.0.0),
-               dh-autoreconf,
+Build-Depends: debhelper (>= 13~),
                libao-dev,
                libflac-dev,
                libncurses-dev,
@@ -12,8 +11,8 @@ Build-Depends: debhelper (>= 9.0.0),
                libopusfile-dev (>= 0.2+20130513),
                pkg-config,
                zlib1g-dev
-Standards-Version: 3.9.5
-Homepage: http://svn.xiph.org/trunk/squishyball/
+Standards-Version: 4.6.2
+Homepage: https://gitlab.xiph.org/xiph/squishyball.git
 Vcs-Git: https://salsa.debian.org/debian/squishyball.git
 Vcs-Browser: https://salsa.debian.org/debian/squishyball
 
