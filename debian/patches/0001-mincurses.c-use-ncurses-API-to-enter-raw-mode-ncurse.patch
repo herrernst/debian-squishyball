@@ -36,18 +36,6 @@ diff --git a/mincurses.c b/mincurses.c
 index 6cbfa02..ea0034e 100644
 --- a/mincurses.c
 +++ b/mincurses.c
-@@ -34,11 +34,6 @@
- # define _REENTRANT
- #endif
- 
--/* Make sure `struct term` is public so we can access parts of it.
-- * It was made opaque by default in ncurses 6.0 to discourage
-- * modifying the member variables. */
--#define NCURSES_INTERNALS
--
- #include <ncurses.h>
- #include <curses.h>
- #include <term.h>
 @@ -265,7 +260,6 @@ int min_getch(int nonblock){
  /***************************** OUTPUT SIDE ******************************/
  

@@ -1,4 +1,4 @@
 stop_defining_mandir
 define_path_max
 fix_xxy
-ncurses_internals
+0001-mincurses.c-use-ncurses-API-to-enter-raw-mode-ncurse.patch
