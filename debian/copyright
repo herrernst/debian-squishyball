@@ -1,6 +1,6 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: squishyball
-Source: http://svn.xiph.org/trunk/squishyball/
+Source: https://gitlab.xiph.org/xiph/squishyball.git
 
 Files: *
 Copyright: 2010 Xiph.Org

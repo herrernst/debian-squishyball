@@ -10,7 +10,10 @@ squishyball (0.1~svn19085-7) UNRELEASED; urgency=medium
   * Set debhelper-compat version in Build-Depends.
   * Drop unnecessary dependency on dh-autoreconf.
 
- -- Ondřej Nový <onovy@debian.org>  Mon, 01 Oct 2018 09:51:04 +0200
+  [ Jonathan Dowland ]
+  * Update upstream URI in copyright file
+
+ -- Jonathan Dowland <jmtd@debian.org>  Fri, 09 Feb 2024 09:56:33 +0000
 
 squishyball (0.1~svn19085-6) unstable; urgency=medium
 
