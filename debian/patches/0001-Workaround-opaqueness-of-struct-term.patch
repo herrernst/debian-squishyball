@@ -1,0 +1,27 @@
+From 0e00b50426cd3dcb642d0116ede9cfad8048c790 Mon Sep 17 00:00:00 2001
+From: Jonathan Dowland <jmtd@debian.org>
+Date: Mon, 22 Dec 2025 15:21:15 +0000
+Subject: [PATCH] Workaround opaqueness of 'struct term'
+
+ncurses really doesn't want us to look inside `struct term`.
+In any case, the first element is always TERMTYPE.
+---
+ mincurses.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/mincurses.c b/mincurses.c
+index 6cbfa02..9b4d2d5 100644
+--- a/mincurses.c
++++ b/mincurses.c
+@@ -125,7 +125,7 @@ extern int _nc_add_to_try(TRIES ** tree, const char *str, unsigned code);
+ 
+ static void minc_init_keytry(){
+   size_t n;
+-  TERMTYPE *tp=&(cur_term->type);
++  TERMTYPE *tp= (TERMTYPE *)cur_term;
+ 
+   for (n = 0; _nc_tinfo_fkeys[n].code; n++) {
+     if (_nc_tinfo_fkeys[n].offset < STRCOUNT) {
+-- 
+2.47.2
+

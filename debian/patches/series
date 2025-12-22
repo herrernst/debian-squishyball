@@ -3,3 +3,5 @@ define_path_max
 fix_xxy
 0001-mincurses.c-use-ncurses-API-to-enter-raw-mode-ncurse.patch
 manpage_typo
+0001-Workaround-opaqueness-of-struct-term.patch
+0001-ncurses-internals.patch

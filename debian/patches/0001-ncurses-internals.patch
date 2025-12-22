@@ -1,0 +1,27 @@
+From ab06cff2261697b559b6d4f5064a002815b97e16 Mon Sep 17 00:00:00 2001
+From: Jonathan Dowland <jmtd@debian.org>
+Date: Mon, 22 Dec 2025 16:57:51 +0000
+Subject: NCURSES_INTERNALS is required again for TTY type
+
+ncurses 6.5 patch 20250823 changed the scope of TTY, GET_TTY and SET_TTY to
+ncurses-internals, so we must define NCURSES_INTERNALS in order to have the
+type defined.
+
+---
+ mincurses.c | 31 +++++++------------------------
+ 1 file changed, 7 insertions(+), 24 deletions(-)
+
+diff --git a/mincurses.c b/mincurses.c
+index ea8ece2..3424191 100644
+--- a/mincurses.c
++++ b/mincurses.c
+@@ -34,6 +34,9 @@
+ # define _REENTRANT
+ #endif
+ 
++/* necessary again for TTY */
++#define NCURSES_INTERNALS
++
+ #include <ncurses.h>
+ #include <curses.h>
+ #include <term.h>
