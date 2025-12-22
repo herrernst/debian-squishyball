@@ -1,3 +1,10 @@
+squishyball (0.1~svn19085-8) unstable; urgency=medium
+
+  * Two patches to use NCURSES_INTERNALS and other cursed
+    hacks. Closes: #1122481.
+
+ -- Jonathan Dowland <jmtd@debian.org>  Mon, 22 Dec 2025 17:10:02 +0000
+
 squishyball (0.1~svn19085-7) unstable; urgency=medium
 
   [ Ondřej Nový ]
