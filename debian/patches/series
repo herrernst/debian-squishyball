@@ -1,7 +1,7 @@
-stop_defining_mandir
-define_path_max
-fix_xxy
-0001-mincurses.c-use-ncurses-API-to-enter-raw-mode-ncurse.patch
-manpage_typo
-0001-Workaround-opaqueness-of-struct-term.patch
-0001-ncurses-internals.patch
+0001_stop_defining_mandir.patch
+0002_define_path_max.patch
+0003_fix_xxy.patch
+0004-mincurses.c-use-ncurses-API-to-enter-raw-mode-ncurse.patch
+0005_manpage_typo.patch
+0006-Workaround-opaqueness-of-struct-term.patch
+0007-ncurses-internals.patch
